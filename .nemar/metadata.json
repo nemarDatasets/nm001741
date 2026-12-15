@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment",
-  "description": "This dataset contains BioSemi ActiveTwo EEG recordings from 19 participants performing an auditory rhythm-based temporal prediction task (Experiment 1B of Breska & Deouell, 2017). Participants judged whether a probe tone was on-beat or off-beat after an isochronous sequence. The design dissociates delta-phase locking, which reflects temporal predictability, from rhythmic entrainment. It is a BIDS conversion of the raw BDF files from the original Dryad deposit.",
-  "methods_description": "EEG was recorded with a BioSemi ActiveTwo amplifier at 1024 Hz with up to 80 EEG channels plus a status/trigger channel, using the CMS/DRL reference system. Participants listened to isochronous auditory sequences and judged whether a probe tone was on-beat or off-beat. Two subjects (sub-104 and sub-112) have recordings split into two runs.",
+  "description": "Scalp EEG recordings (BioSemi ActiveTwo, 1024 Hz) from 19 participants performing a visual temporal-prediction task. The task compared rhythm-based and interval-based predictions, using random, rhythmic and repeated-interval conditions with valid, invalid and catch trials. The dataset supports testing whether climbing neural activity and delta phase-locking reflect temporal predictability rather than rhythmic oscillatory entrainment.",
+  "methods_description": "Participants viewed sequences of 100 ms colored disks on a CRT monitor, followed by a white warning-signal disk. They made a speeded button-press to a green target disk. Preparatory sequences contained 4-6 disks with short (700 ms) or long (1300 ms) SOAs, and 12.5% of trials were catch trials with no target. Blocks were Non-Informative, Random, Rhythmic or Repeated-Interval. EEG was recorded with a BioSemi ActiveTwo system at 1024 Hz.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -20,18 +20,18 @@
       "term": "temporal prediction"
     },
     {
-      "term": "rhythm"
+      "term": "rhythmic entrainment"
     },
     {
-      "term": "delta oscillations"
+      "term": "delta phase-locking"
     },
     {
-      "term": "neural entrainment"
+      "term": "visual task"
     },
     {
-      "term": "Auditory Perception",
+      "term": "Electroencephalography",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D001307"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -70,5 +70,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "70e323a12656772be9f2800d7df30ebb0196aef8299ecc655ce97fca0e883ab5"
+  "source_hash": "9b891ef79a0f1eccc86a29d2933c2853b2fc1d80eca8ae667d5725314c37569a"
 }
