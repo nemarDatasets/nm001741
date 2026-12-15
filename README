@@ -1,0 +1,88 @@
+# Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment
+
+## Overview
+
+This dataset contains EEG recordings from 19 participants collected during
+auditory rhythm-based temporal prediction experiments (Breska & Deouell, 2017).
+Participants listened to isochronous auditory sequences designed to induce rhythmic
+temporal predictions and performed temporal-expectation judgment tasks. EEG was recorded
+using BioSemi ActiveTwo at 1024 Hz.
+
+Approximate total recording time: 21.6 hours.
+
+## Source
+
+Source title: Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment
+
+This dataset was converted from the Dryad deposit (doi:10.5061/dryad.5vb8h). The
+upstream deposit contains raw BioSemi BDF files for 19 subjects (S101–S121, excluding
+S113 and S115 which are absent from the deposit), together with behavioral data,
+simulation code, and study documentation. Only the BDF EEG recordings were converted;
+all other upstream files were not included in this BIDS dataset and remain available
+from the upstream deposit.
+
+## Task
+
+Task: `entrainrhythm1b`
+
+The experiment (Experiment 1B from Breska & Deouell 2017) presented isochronous
+auditory tone sequences followed by a gap interval and then a probe tone. Participants
+judged whether the probe tone was on-beat (coinciding with the expected beat based on
+the preceding rhythm) or off-beat. This design dissociates neural delta-phase locking
+(tracking temporal predictability) from rhythmic entrainment.
+
+## Subjects
+
+19 subjects (sub-101 to sub-121). Subjects sub-113 and sub-115 are absent from the
+upstream Zenodo deposit and are not included in this dataset.
+
+Subjects with two recording files (split recordings):
+  - sub-104: run-1, run-2
+  - sub-112: run-1, run-2
+
+## Recording Parameters
+
+- Amplifier: BioSemi ActiveTwo
+- Format: BioSemi BDF (raw)
+- Sampling rate: 1024 Hz
+- Channels: up to 81 (80 EEG + 1 Status/trigger channel)
+- Reference: used in BioSemi common-mode sense (CMS) / driven-right-leg (DRL) system
+
+## Label Key
+
+| BIDS Field | Value | Meaning |
+|-----------|-------|---------|
+| task | entrainrhythm1b | Entrainment/rhythm Experiment 1B |
+| run | 1 | First recording segment (sub-104, sub-112 only) |
+| run | 2 | Second recording segment (sub-104, sub-112 only) |
+
+## Privacy
+
+The patient and recording identification fields of the BDF headers were blanked before
+deposit (the original fields held the study code "EntrainRhythm1B_S<nnn>"; no personal
+names or birth dates were present). Acquisition timestamps in scans.tsv are set to n/a.
+
+## Ethics
+
+This study and all of its procedures, including subject recruitment methods,
+instructions, experimental task, apparatus, debriefing, and reimbursement, were
+approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel.
+All participants provided written informed consent according to the local Ethics
+Committee and the Declaration of Helsinki.
+
+(Source: Breska & Deouell, 2017, PLOS Biology, Materials and Methods, Ethics Statement)
+
+## License
+
+CC0 1.0 Universal (Public Domain Dedication). No rights reserved.
+
+## Citation
+
+Breska A, Deouell LY (2017) Neural mechanisms of rhythm-based temporal prediction:
+delta phase-locking reflects temporal predictability but not rhythmic entrainment.
+PLOS Biology 15(2): e2001665. https://doi.org/10.1371/journal.pbio.2001665
+
+Data deposit: Breska A, Deouell LY (2017) Data from: Neural mechanisms of
+rhythm-based temporal prediction: delta phase-locking reflects temporal predictability
+but not rhythmic entrainment. Dryad Digital Repository.
+https://doi.org/10.5061/dryad.5vb8h

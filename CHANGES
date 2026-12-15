@@ -1,0 +1,7 @@
+1.0.0 2026-12-15
+  - Initial BIDS conversion from Dryad deposit 10.5061/dryad.5vb8h (also mirrored on Zenodo:5089803).
+  - Converted 21 BDF recordings for 19 subjects.
+  - Subjects sub-113 and sub-115 are absent from the upstream deposit and are not included.
+  - Non-EEG files (Data cover information.docx, Behavioral data.zip,
+    SimulatedPhase_entrainmentModel.zip, subjects data.xlsx) were not converted;
+    they are available from the upstream Zenodo deposit.
