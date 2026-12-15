@@ -1,25 +1,25 @@
 {
-  "Name": "Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment",
-  "BIDSVersion": "1.9.0",
-  "DatasetType": "raw",
-  "Authors": [
-    "Breska, Assaf",
-    "Deouell, Leon Y."
-  ],
-  "License": "CC0-1.0",
-  "Version": "1.0.0",
-  "SourceDatasets": [
-    {
-      "URL": "https://doi.org/10.5061/dryad.5vb8h",
-      "DOI": "10.5061/dryad.5vb8h",
-      "Version": "1"
-    }
-  ],
-  "ReferencesAndLinks": [
-    "https://doi.org/10.1371/journal.pbio.2001665"
-  ],
-  "EthicsApprovals": [
-    "This study and all of its procedures, including subject recruitment methods, instructions, experimental task, apparatus, debriefing, and reimbursement, were approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel. All participants provided written informed consent according to the local Ethics Committee and the Declaration of Helsinki."
-  ],
-  "HowToAcknowledge": "Breska A, Deouell LY (2017) Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment. PLOS Biology 15(2): e2001665. https://doi.org/10.1371/journal.pbio.2001665"
+    "Name": "Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment",
+    "BIDSVersion": "1.9.0",
+    "DatasetType": "raw",
+    "Authors": [
+        "Breska, Assaf",
+        "Deouell, Leon Y."
+    ],
+    "License": "CC0-1.0",
+    "Version": "1.0.1",
+    "SourceDatasets": [
+        {
+            "URL": "https://doi.org/10.5061/dryad.5vb8h",
+            "DOI": "10.5061/dryad.5vb8h",
+            "Version": "1"
+        }
+    ],
+    "ReferencesAndLinks": [
+        "https://doi.org/10.1371/journal.pbio.2001665"
+    ],
+    "EthicsApprovals": [
+        "This study and all of its procedures, including subject recruitment methods, instructions, experimental task, apparatus, debriefing, and reimbursement, were approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel. All participants provided written informed consent according to the local Ethics Committee and the Declaration of Helsinki."
+    ],
+    "HowToAcknowledge": "Breska A, Deouell LY (2017) Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment. PLOS Biology 15(2): e2001665. https://doi.org/10.1371/journal.pbio.2001665"
 }

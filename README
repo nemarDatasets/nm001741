@@ -26,7 +26,7 @@ from the upstream deposit.
 Task: `entrainrhythm1b`
 
 The experiment (Experiment 1B from Breska & Deouell 2017) presented isochronous
-auditory tone sequences followed by a gap interval and then a probe tone. Participants
+Participants viewed visual disks and responded to a green target stimulus (see https://doi.org/10.1371/journal.pbio.2001665, Materials and methods: Stimuli and design). Participants
 judged whether the probe tone was on-beat (coinciding with the expected beat based on
 the preceding rhythm) or off-beat. This design dissociates neural delta-phase locking
 (tracking temporal predictability) from rhythmic entrainment.

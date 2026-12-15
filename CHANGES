@@ -1,3 +1,6 @@
+1.0.1 2026-12-15
+  - Addressed NEMAR Admin review feedback.
+
 1.0.0 2026-12-15
   - Initial BIDS conversion from Dryad deposit 10.5061/dryad.5vb8h (also mirrored on Zenodo:5089803).
   - Converted 21 BDF recordings for 19 subjects.
