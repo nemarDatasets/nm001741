@@ -1,0 +1,73 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Breska, Assaf": {
+      "orcid": "0000-0002-6233-073X"
+    },
+    "Deouell, Leon Y.": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.5061/dryad.5vb8h",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1371/journal.pbio.2001665",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm001741",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm001741",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment",
+  "license": "CC0-1.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "eeg"
+  ],
+  "resource_type_specific": "EEG Dataset",
+  "sizes": [
+    "18.00 GB (22 files)"
+  ],
+  "formats": [
+    ".bdf",
+    ".json",
+    ".tsv"
+  ],
+  "description": "EEG recordings from 19 participants performing an auditory rhythm-based temporal prediction task (Experiment 1B of Breska & Deouell, 2017). Participants heard isochronous tone sequences followed by a gap and a probe tone, and judged whether the probe was on-beat or off-beat. The design dissociates delta-phase locking, which reflects temporal predictability, from rhythmic entrainment. The data are a BIDS conversion of the raw BioSemi BDF files from the Dryad deposit.",
+  "methods_description": "EEG was recorded with a BioSemi ActiveTwo system at 1024 Hz, with up to 80 EEG channels plus a status/trigger channel. The task presented isochronous auditory sequences followed by a probe tone, and participants made on-beat versus off-beat judgments. Two participants (sub-104 and sub-112) have recordings split into two runs.",
+  "keywords": [
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "temporal prediction"
+    },
+    {
+      "term": "rhythm"
+    },
+    {
+      "term": "delta oscillations"
+    },
+    {
+      "term": "entrainment"
+    },
+    {
+      "term": "Auditory Perception",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D001307"
+    }
+  ],
+  "source_hash": "a577e7a427b70f6ffada3efa491c48c1640d5c5a754ef0d8bd315580bc6a0a41"
+}
