@@ -1,5 +1,6 @@
 {
     "TaskName": "entrainrhythm1b",
+    "TaskDescription": "Visual temporal-prediction reaction-time task from Breska & Deouell (2017, PLOS Biology, doi:10.1371/journal.pbio.2001665, Materials and methods: Stimuli and design). On each trial, after a 500 ms black fixation cross ('+', 0.6 x 0.6 deg), participants viewed a central sequence of four, five, or six 100 ms colored visual disks (1.2 deg diameter on gray CRT background), followed by a white warning-signal (WS) disk and a green target disk requiring a speeded button press (with 12.5% no-target catch trials followed by a 1500 ms blank screen). Blocks tested Rhythmic (isochronous black disks at 700 ms or 1300 ms SOA; 75% valid, 12.5% invalid, 12.5% catch), Repeated-Interval (aperiodic black-then-red disk pairs with fixed 700 or 1300 ms within-pair SOA and jittered inter-pair SOA; 75% valid, 12.5% invalid, 12.5% catch), and Random (aperiodic black disks with jittered SOAs around 700 or 1300 ms) conditions, preceded by three Non-Informative replication blocks.",
     "Manufacturer": "Biosemi",
     "PowerLineFrequency": "n/a",
     "SamplingFrequency": 1024.0,

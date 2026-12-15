@@ -2,87 +2,67 @@
 
 ## Overview
 
-This dataset contains EEG recordings from 19 participants collected during
-auditory rhythm-based temporal prediction experiments (Breska & Deouell, 2017).
-Participants listened to isochronous auditory sequences designed to induce rhythmic
-temporal predictions and performed temporal-expectation judgment tasks. EEG was recorded
-using BioSemi ActiveTwo at 1024 Hz.
+This BIDS (`DatasetType`: `raw`, release `1.0.2`) dataset contains BioSemi ActiveTwo scalp EEG recordings (`1024 Hz`) from `19` participants (`21` `.bdf` runs, `21.58 hours` / `77,681.98 s` total header-verified recording duration) performing the **visual** rhythm- and interval-based temporal prediction task reported in Breska & Deouell (2017, *PLOS Biology*, https://doi.org/10.1371/journal.pbio.2001665).
 
-Approximate total recording time: 21.6 hours.
+In this visual temporal-prediction paradigm, participants viewed central sequences of `100 ms` colored visual disks (`1.2°` diameter) followed by a white warning-signal (`WS`) disk and made a speeded button-press response to a **green target disk**, dissociating predictability-driven climbing neural activity / delta phase-locking from rhythmic oscillatory entrainment.
 
 ## Source
 
-Source title: Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment
+- **Source title**: *Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment*
+- **Upstream deposit**: Dryad Digital Repository https://doi.org/10.5061/dryad.5vb8h.
+- **Associated paper**: Breska, A., & Deouell, L. Y. (2017). Neural mechanisms of rhythm-based temporal prediction: Delta phase-locking reflects temporal predictability but not rhythmic entrainment. *PLOS Biology*, 15(2), e2001665. https://doi.org/10.1371/journal.pbio.2001665
+- **Included vs. unbundled upstream files**: Twenty-one participants were tested in the study (`S101`–`S121`), and two participants (`S113`, `S115`) were excluded by the original authors due to excessive EEG artifacts and omitted from the upstream deposit. All `21` raw BioSemi `.bdf` recordings for the `19` deposited subjects (`sub-101`..`sub-121` excluding `113` and `115`, with split runs `run-1`/`run-2` for `sub-104` and `sub-112`) are included here. Non-EEG upstream files (`Data cover information.docx`, `Behavioral data.zip`, `SimulatedPhase_entrainmentModel.zip`, `subjects data.xlsx`) are not bundled in this BIDS repository and remain openly available at `10.5061/dryad.5vb8h`.
 
-This dataset was converted from the Dryad deposit (doi:10.5061/dryad.5vb8h). The
-upstream deposit contains raw BioSemi BDF files for 19 subjects (S101–S121, excluding
-S113 and S115 which are absent from the deposit), together with behavioral data,
-simulation code, and study documentation. Only the BDF EEG recordings were converted;
-all other upstream files were not included in this BIDS dataset and remain available
-from the upstream deposit.
+## Visual Task and Experimental Design (`task-entrainrhythm1b`)
 
-## Task
+Per Breska & Deouell (2017, *Materials and methods: Stimuli and design & Procedure*) and upstream `Data cover information.docx`:
 
-Task: `entrainrhythm1b`
+- **Visual stimuli and trial structure**: Stimuli were colored visual disks (`1.2°` visual angle diameter) presented for `100 ms` at the center of a `17-in` CRT monitor (`100 Hz` refresh rate, gray background, `90 cm` viewing distance). Each trial began with a black fixation cross (`+`, `0.6° × 0.6°`) for `500 ms`, followed by a preparatory sequence of `4`, `5`, or `6` visual disks (uniform probability), then a **white warning-signal (`WS`) disk**, and finally a **green target disk** requiring a speeded button-press response. On `12.5%` of trials in every condition (**catch trials**), no green target appeared after the white `WS` disk (a blank gray screen was shown for `1,500 ms` instead).
+- **Block conditions (`32` trials per block)**:
+  1. **Non-Informative replication condition** (`3` blocks conducted prior to the main experiment for replication of Breska & Deouell, 2016; recorded in the EEG files and documented in `Data cover information.docx` and paper *Procedure* / *S1 Text*).
+  2. **Random condition** (`2` blocks starting the main experiment): `4`, `5`, or `6` black visual disks presented with aperiodic SOAs jittered uniformly (`-200` to `+200 ms` in `50 ms` steps) around a mean of `700 ms` (short) or `1,300 ms` (long), with target SOAs drawn independently from the short or long distribution (`12.5%` catch trials).
+  3. **Rhythmic condition** (`4` blocks alternating with Repeated-Interval, counterbalanced start): `4`, `5`, or `6` black visual disks presented rhythmically (isochronously) at an SOA of `700 ms` (`1.43 Hz`, short cue) or `1,300 ms` (`0.77 Hz`, long cue). The white `WS` disk appeared in-phase with the rhythm; the `WS`–green-target SOA matched the rhythm SOA on `75%` **valid** trials, switched to the other SOA (`1,300` or `700 ms`) on `12.5%` **invalid** trials, and omitted the target on `12.5%` **catch** trials.
+  4. **Repeated-Interval condition** (`4` blocks alternating with Rhythmic): `4`, `5`, or `6` **black-then-red pairs** of visual disks with a fixed within-pair SOA (`700 ms` in short-cue trials, `1,300 ms` in long-cue trials) and a jittered inter-pair SOA (`1,500–1,900 ms` in `50 ms` steps for short trials; `1,900–2,700 ms` in `100 ms` steps for long trials). The final pair consisted of a white `WS` disk followed by the green target disk (`75%` valid within-pair SOA, `12.5%` invalid other SOA, `12.5%` no-target catch).
 
-The experiment (Experiment 1B from Breska & Deouell 2017) presented isochronous
-Participants viewed visual disks and responded to a green target stimulus (see https://doi.org/10.1371/journal.pbio.2001665, Materials and methods: Stimuli and design). Participants
-judged whether the probe tone was on-beat (coinciding with the expected beat based on
-the preceding rhythm) or off-beat. This design dissociates neural delta-phase locking
-(tracking temporal predictability) from rhythmic entrainment.
+## Event Coding and Trigger Meanings
 
-## Subjects
+BioSemi ActiveTwo stores triggers in the 24-bit `Status` channel alongside high-byte acquisition status bits (`0xFF00 = 65280`). In the `16` extracted `*_events.tsv` tables (`42,316` total events; every code is also mapped in `*_events.json` `Levels`), `value` (and `trial_type`) holds the raw integer `Status` word, where the documented upstream 8-bit marker code from `Data cover information.docx` equals `code = value - 65280` (`value & 0xFF`):
 
-19 subjects (sub-101 to sub-121). Subjects sub-113 and sub-115 are absent from the
-upstream Zenodo deposit and are not included in this dataset.
+| Upstream 8-bit Code | Committed BDF `value` (`65280 + code`) | Condition | Documented Visual Stimulus / Event Meaning |
+|---|---|---|---|
+| `9` | `65289` | Repeated-Interval | Red visual disk (`2nd` disk of each preparatory black-then-red pair, `700` or `1300 ms` after black disk) |
+| `11–15` / `21–25` | `65291–65295` / `65301–65305` | Non-Informative | Preparatory black visual disk `#1–#5` in short (`700 ms`) / long (`1300 ms`) SOA trials |
+| `30` / `40` | `65310` / `65320` | Non-Informative | White warning-signal (`WS`) disk on no-target catch trial after short / long cue |
+| `31, 32, 41, 42` | `65311, 65312, 65321, 65322` | Non-Informative | White `WS` disk: `31`=short/short (congruent), `32`=long after short (late), `41`=short after long (early), `42`=long/long (congruent) |
+| `33, 34, 43, 44` | `65313, 65314, 65323, 65324` | Non-Informative | Green target disk: `33`=short/short (congruent), `34`=long after short (late), `43`=short after long (early), `44`=long/long (congruent) |
+| `51–55` / `61–65` | `65331–65335` / `65341–65345` | Random | Preparatory black visual disk `#1–#5` in short (`~700 ms`) / long (`~1300 ms`) jittered SOA trials |
+| `70` / `80` | `65350` / `65360` | Random | White `WS` disk on no-target catch trial after short / long cue |
+| `71, 72, 81, 82` | `65351, 65352, 65361, 65362` | Random | White `WS` disk: `71`=short/short, `72`=long after short, `81`=short after long, `82`=long/long |
+| `73, 74, 83, 84` | `65353, 65354, 65363, 65364` | Random | Green target disk: `73`=short/short, `74`=long after short, `83`=short after long, `84`=long/long |
+| `111–115` / `121–125` | `65391–65395` / `65401–65405` | Rhythmic | Preparatory rhythmic black visual disk `#1–#5` in short (`700 ms`) / long (`1300 ms`) SOA blocks |
+| `130` / `140` | `65410` / `65420` | Rhythmic | White `WS` disk on no-target catch trial (`12.5%`) after short / long rhythmic cue |
+| `131, 132, 141, 142` | `65411, 65412, 65421, 65422` | Rhythmic | White `WS` disk: `131`=short/short (valid), `132`=long after short (invalid/late), `141`=short after long (invalid/early), `142`=long/long (valid) |
+| `133, 134, 143, 144` | `65413, 65414, 65423, 65424` | Rhythmic | Green target disk: `133`=short/short (valid), `134`=long after short (invalid/late), `143`=short after long (invalid/early), `144`=long/long (valid) |
+| `211–215` / `221–225` | `65491–65495` / `65501–65505` | Repeated-Interval | Preparatory black visual disk (`1st` disk of pair `#1–#5`) in short (`700 ms`) / long (`1300 ms`) within-pair SOA blocks |
+| `230` / `240` | `65510` / `65520` | Repeated-Interval | White `WS` disk on no-target catch trial (`12.5%`) after short / long paired cue |
+| `231, 232, 241, 242` | `65511, 65512, 65521, 65522` | Repeated-Interval | White `WS` disk: `231`=short/short (valid), `232`=long after short (invalid/late), `241`=short after long (invalid/early), `242`=long/long (valid) |
+| `233, 234, 243, 244` | `65513, 65514, 65523, 65524` | Repeated-Interval | Green target disk: `233`=short/short (valid), `234`=long after short (invalid/late), `243`=short after long (invalid/early), `244`=long/long (valid) |
+| *(Status register)* | `130816`, `131070`, `65407` | Acquisition | BioSemi 24-bit `Status` epoch/CM-in-range state transitions (`0x1FF00`, `0x1FFFE`) and 1 single-sample pulse (`65407`) |
 
-Subjects with two recording files (split recordings):
-  - sub-104: run-1, run-2
-  - sub-112: run-1, run-2
+*(Note: Five of the 21 BDF runs—`sub-103`, `sub-104_run-2`, `sub-105`, `sub-109`, `sub-111`—retain their raw `Status` trigger channel inside `*_eeg.bdf` without a separate extracted `*_events.tsv` table.)*
 
-## Recording Parameters
+## Subjects and Recording Parameters
 
-- Amplifier: BioSemi ActiveTwo
-- Format: BioSemi BDF (raw)
-- Sampling rate: 1024 Hz
-- Channels: up to 81 (80 EEG + 1 Status/trigger channel)
-- Reference: used in BioSemi common-mode sense (CMS) / driven-right-leg (DRL) system
+- **Participants**: `19` deposited participants (`sub-101` to `sub-121`, excluding `sub-113` and `sub-115` which were rejected upstream for EEG artifacts); split runs (`run-1`, `run-2`) for `sub-104` and `sub-112` (`21` BDF recordings in total, `21.58 h`).
+- **Amplifier & montage**: BioSemi ActiveTwo (`1024 Hz`, `24-bit`, online `204 Hz` anti-aliasing low-pass filter, CMS/DRL active reference), `64` scalp Ag/AgCl electrodes (extended 10–20 cap) plus external EOG, mastoid, and nose channels (up to `80` EEG/EXG channels + `1` `Status` trigger channel per BDF).
+- **Privacy**: BDF patient and recording header fields were blanked prior to deposit (originally study codes `EntrainRhythm1B_S<nnn>` only); `scans.tsv` timestamps are `n/a`.
 
-## Label Key
+## Ethics and License
 
-| BIDS Field | Value | Meaning |
-|-----------|-------|---------|
-| task | entrainrhythm1b | Entrainment/rhythm Experiment 1B |
-| run | 1 | First recording segment (sub-104, sub-112 only) |
-| run | 2 | Second recording segment (sub-104, sub-112 only) |
-
-## Privacy
-
-The patient and recording identification fields of the BDF headers were blanked before
-deposit (the original fields held the study code "EntrainRhythm1B_S<nnn>"; no personal
-names or birth dates were present). Acquisition timestamps in scans.tsv are set to n/a.
-
-## Ethics
-
-This study and all of its procedures, including subject recruitment methods,
-instructions, experimental task, apparatus, debriefing, and reimbursement, were
-approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel.
-All participants provided written informed consent according to the local Ethics
-Committee and the Declaration of Helsinki.
-
-(Source: Breska & Deouell, 2017, PLOS Biology, Materials and Methods, Ethics Statement)
-
-## License
-
-CC0 1.0 Universal (Public Domain Dedication). No rights reserved.
+- **Ethics**: *"This study and all of its procedures, including subject recruitment methods, instructions, experimental task, apparatus, debriefing, and reimbursement, were approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel. All participants provided written informed consent according to the local Ethics Committee and the Declaration of Helsinki."* (Breska & Deouell, 2017, *PLOS Biology*, Materials and methods: Ethics statement).
+- **License**: `CC0` (`CC0 1.0 Universal` Public Domain Dedication, matching Dryad `10.5061/dryad.5vb8h`).
 
 ## Citation
 
-Breska A, Deouell LY (2017) Neural mechanisms of rhythm-based temporal prediction:
-delta phase-locking reflects temporal predictability but not rhythmic entrainment.
-PLOS Biology 15(2): e2001665. https://doi.org/10.1371/journal.pbio.2001665
-
-Data deposit: Breska A, Deouell LY (2017) Data from: Neural mechanisms of
-rhythm-based temporal prediction: delta phase-locking reflects temporal predictability
-but not rhythmic entrainment. Dryad Digital Repository.
-https://doi.org/10.5061/dryad.5vb8h
+- Breska, A., & Deouell, L. Y. (2017). Neural mechanisms of rhythm-based temporal prediction: Delta phase-locking reflects temporal predictability but not rhythmic entrainment. *PLOS Biology*, 15(2), e2001665. https://doi.org/10.1371/journal.pbio.2001665
+- Breska, A., & Deouell, L. Y. (2017). *Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment* [Data set]. Dryad. https://doi.org/10.5061/dryad.5vb8h

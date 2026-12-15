@@ -1,3 +1,7 @@
+1.0.2 2026-12-15
+  - Replaced erroneous auditory/tone task description in README and added accurate visual-disk and speeded green-target response TaskDescription across all 21 *_eeg.json sidecars, matching Breska & Deouell (2017, PLOS Biology, doi:10.1371/journal.pbio.2001665, Materials and methods: Stimuli and design).
+  - Documented exact upstream BioSemi trigger codes (low-byte code = value - 65280 from Dryad doi:10.5061/dryad.5vb8h 'Data cover information.docx') in README and all 16 *_events.json sidecars.
+
 1.0.1 2026-12-15
   - Addressed NEMAR Admin review feedback.
 
