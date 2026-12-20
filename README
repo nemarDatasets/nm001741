@@ -2,7 +2,7 @@
 
 ## Overview
 
-This BIDS (`DatasetType`: `raw`, release `1.0.4`) dataset contains BioSemi ActiveTwo scalp EEG recordings (`1024 Hz`) from `19` participants (`21` `.bdf` runs, `21.58 hours` / `77,681.98 s` total header-verified recording duration) performing the **visual** rhythm- and interval-based temporal prediction task reported in Breska & Deouell (2017, *PLOS Biology*, https://doi.org/10.1371/journal.pbio.2001665).
+This BIDS (`DatasetType`: `raw`, release `1.0.5`) dataset contains BioSemi ActiveTwo scalp EEG recordings (`1024 Hz`) from `19` participants (`21` `.bdf` runs, `21.58 hours` / `77,681.98 s` total header-verified recording duration) performing the **visual** rhythm- and interval-based temporal prediction task reported in Breska & Deouell (2017, *PLOS Biology*, https://doi.org/10.1371/journal.pbio.2001665).
 
 In this visual temporal-prediction paradigm, participants viewed central sequences of `100 ms` colored visual disks (`1.2°` diameter) followed by a white warning-signal (`WS`) disk and made a speeded button-press response to a **green target disk**, dissociating predictability-driven climbing neural activity / delta phase-locking from rhythmic oscillatory entrainment.
 
@@ -54,13 +54,37 @@ BioSemi ActiveTwo stores triggers in the 24-bit `Status` channel alongside high-
 ## Subjects and Recording Parameters
 
 - **Participants**: `19` deposited participants (`sub-101` to `sub-121`, excluding `sub-113` and `sub-115` which were rejected upstream for EEG artifacts); split runs (`run-1`, `run-2`) for `sub-104` and `sub-112` (`21` BDF recordings in total, `21.58 h`).
-- **Amplifier & montage**: BioSemi ActiveTwo (`1024 Hz`, `24-bit`, online `204 Hz` anti-aliasing low-pass filter, CMS/DRL active reference), `64` scalp Ag/AgCl electrodes (extended 10–20 cap) plus external EOG, mastoid, and nose channels (up to `80` EEG/EXG channels + `1` `Status` trigger channel per BDF).
+- **Amplifier & montage**: BioSemi ActiveTwo (`1024 Hz`, `24-bit`, online `204 Hz` anti-aliasing low-pass filter, CMS/DRL active reference), `64` scalp Ag/AgCl electrodes (extended 10–20 cap) plus external EOG, mastoid, and nose channels. Each BDF recording has `81` channels: `80` EEG/EXG channels + `1` `Status` trigger channel (`channels.tsv` lists 81 rows for every one of the `21` recordings; `EEGChannelCount` = `80`, `TriggerChannelCount` = `1` in every `*_eeg.json`).
 - **Privacy**: BDF patient and recording header fields were blanked prior to deposit (originally study codes `EntrainRhythm1B_S<nnn>` only); `scans.tsv` timestamps are `n/a`.
 
 ## Ethics and License
 
 - **Ethics**: *"This study and all of its procedures, including subject recruitment methods, instructions, experimental task, apparatus, debriefing, and reimbursement, were approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel. All participants provided written informed consent according to the local Ethics Committee and the Declaration of Helsinki."* (Breska & Deouell, 2017, *PLOS Biology*, Materials and methods: Ethics statement).
 - **License**: `CC0` (`CC0 1.0 Universal` Public Domain Dedication, matching Dryad `10.5061/dryad.5vb8h`).
+
+## Directory layout
+
+```
+nm001741/
+├── dataset_description.json
+├── participants.tsv
+├── participants.json
+├── README
+├── CHANGES
+├── LICENSE
+├── .bidsignore
+├── sub-101/ … sub-121/            (19 folders; sub-113 and sub-115 are absent)
+│   ├── sub-<label>_scans.tsv      (all 19 subjects)
+│   └── eeg/
+│       ├── sub-<label>[_run-<n>]_task-entrainrhythm1b_eeg.bdf         (21 BioSemi recordings)
+│       ├── sub-<label>[_run-<n>]_task-entrainrhythm1b_eeg.json        (21)
+│       ├── sub-<label>[_run-<n>]_task-entrainrhythm1b_channels.tsv    (21; 81 rows each)
+│       └── sub-<label>[_run-<n>]_task-entrainrhythm1b_events.tsv/.json (16 recordings, 15 subjects)
+└── derivatives/
+    └── neuralreport/              (README.md, dataset_description.json, report.html, summary.json)
+```
+
+The `sub-104` and `sub-112` split runs use `_run-1` and `_run-2`. The `events.tsv`/`events.json` pair is absent for five recordings (`sub-103`, `sub-104_run-2`, `sub-105`, `sub-109`, `sub-111`); their triggers remain in the BDF `Status` channel. `derivatives/neuralreport/` is an automated QC report and is not part of the raw data.
 
 ## Citation
 

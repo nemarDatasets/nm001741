@@ -1,3 +1,9 @@
+1.0.5	2026-12-20
+  - Corrected channel count in README: each BDF has 81 channels (80 EEG/EXG + 1 Status trigger), matching all 21 channels.tsv files and sidecars.
+  - Added README "Directory layout" section describing the files on disk (sub-101..sub-121 without sub-113/sub-115, eeg/ contents, events files for 16 recordings, derivatives/neuralreport/).
+  - Bumped dataset_description.json Version and README release line to 1.0.5.
+  - Re-wrote LICENSE with the official NEMAR CC0-1.0 writer.
+
 1.0.4	2026-12-20
   - Updated README release version to 1.0.4 to match dataset_description.json and CHANGES.
   - Wrote official NEMAR CC0-1.0 LICENSE file.
