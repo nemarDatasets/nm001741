@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment",
-  "description": "Scalp EEG recordings (BioSemi ActiveTwo, 1024 Hz) from 19 participants performing a visual rhythm- and interval-based temporal prediction task. Participants made speeded responses to a green target disk following sequences of rhythmic, random, or repeated-interval cues. The data dissociate predictability-driven climbing neural activity and delta phase-locking from rhythmic oscillatory entrainment.",
-  "methods_description": "EEG was recorded with a BioSemi ActiveTwo system at 1024 Hz. Participants viewed 100 ms colored disks on a CRT monitor, followed by a white warning-signal disk and a green target disk. Blocks used non-informative, random, rhythmic, or repeated-interval conditions with short (700 ms) or long (1300 ms) intervals. Valid, invalid, and catch trials were included.",
+  "description": "Scalp EEG recordings (BioSemi ActiveTwo, 1024 Hz) from 19 participants performing a visual temporal-prediction task with rhythmic, repeated-interval, random, and non-informative conditions. The study dissociates predictability-driven climbing neural activity and delta phase-locking from rhythmic oscillatory entrainment. The BIDS dataset contains raw .bdf recordings with event triggers for stimulus and target onsets.",
+  "methods_description": "Participants viewed sequences of 100 ms colored disks on a CRT monitor, followed by a white warning-signal disk and a green target requiring a speeded button press. Blocks varied the temporal structure of the preparatory sequence (random, rhythmic, repeated-interval, non-informative) with short (700 ms) or long (1300 ms) intervals. Valid, invalid, and catch trials were included. EEG was recorded with a BioSemi ActiveTwo system at 1024 Hz.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -73,5 +73,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "d8deff724e0878c3d512785b8bbe6a2b6b0364e7758ad358b79dffacdc7c1589"
+  "source_hash": "9174b5f8b9fcda9cc09624b3b37cd3fab3a06bf96b1e1a01f06af7fc744eae35"
 }
