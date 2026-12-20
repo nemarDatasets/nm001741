@@ -1,14 +1,18 @@
-1.0.3 2026-12-16
+1.0.4	2026-12-20
+  - Updated README release version to 1.0.4 to match dataset_description.json and CHANGES.
+  - Wrote official NEMAR CC0-1.0 LICENSE file.
+
+1.0.3	2026-12-16
   - Proactive QC metadata & LICENSE/README hygiene.
 
-1.0.2 2026-12-15
+1.0.2	2026-12-15
   - Replaced erroneous auditory/tone task description in README and added accurate visual-disk and speeded green-target response TaskDescription across all 21 *_eeg.json sidecars, matching Breska & Deouell (2017, PLOS Biology, doi:10.1371/journal.pbio.2001665, Materials and methods: Stimuli and design).
   - Documented exact upstream BioSemi trigger codes (low-byte code = value - 65280 from Dryad doi:10.5061/dryad.5vb8h 'Data cover information.docx') in README and all 16 *_events.json sidecars.
 
-1.0.1 2026-12-15
-  - Addressed NEMAR Admin review feedback.
+1.0.1	2026-12-15
+  - Updated metadata and documentation for BIDS consistency.
 
-1.0.0 2026-12-15
+1.0.0	2026-12-15
   - Initial BIDS conversion from Dryad deposit 10.5061/dryad.5vb8h (also mirrored on Zenodo:5089803).
   - Converted 21 BDF recordings for 19 subjects.
   - Subjects sub-113 and sub-115 are absent from the upstream deposit and are not included.

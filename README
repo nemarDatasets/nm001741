@@ -2,7 +2,7 @@
 
 ## Overview
 
-This BIDS (`DatasetType`: `raw`, release `1.0.2`) dataset contains BioSemi ActiveTwo scalp EEG recordings (`1024 Hz`) from `19` participants (`21` `.bdf` runs, `21.58 hours` / `77,681.98 s` total header-verified recording duration) performing the **visual** rhythm- and interval-based temporal prediction task reported in Breska & Deouell (2017, *PLOS Biology*, https://doi.org/10.1371/journal.pbio.2001665).
+This BIDS (`DatasetType`: `raw`, release `1.0.4`) dataset contains BioSemi ActiveTwo scalp EEG recordings (`1024 Hz`) from `19` participants (`21` `.bdf` runs, `21.58 hours` / `77,681.98 s` total header-verified recording duration) performing the **visual** rhythm- and interval-based temporal prediction task reported in Breska & Deouell (2017, *PLOS Biology*, https://doi.org/10.1371/journal.pbio.2001665).
 
 In this visual temporal-prediction paradigm, participants viewed central sequences of `100 ms` colored visual disks (`1.2°` diameter) followed by a white warning-signal (`WS`) disk and made a speeded button-press response to a **green target disk**, dissociating predictability-driven climbing neural activity / delta phase-locking from rhythmic oscillatory entrainment.
 
