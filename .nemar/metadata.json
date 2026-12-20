@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from: Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment",
-  "description": "Scalp EEG recordings (BioSemi ActiveTwo, 1024 Hz) from 19 participants performing a visual temporal-prediction task with rhythmic, repeated-interval, random, and non-informative conditions. The data accompany a study showing that delta-band phase-locking and climbing neural activity reflect temporal predictability rather than rhythmic oscillatory entrainment. The dataset is organized in BIDS format with event markers for each preparatory disk, warning signal, and target.",
-  "methods_description": "Participants viewed sequences of 100 ms colored disks on a CRT monitor and made speeded button-press responses to a green target following a white warning-signal disk. Conditions included random, rhythmic, repeated-interval, and non-informative blocks with short (700 ms) or long (1300 ms) intervals. Valid, invalid, and catch trials were included. EEG was recorded with a BioSemi ActiveTwo system at 1024 Hz.",
+  "description": "Scalp EEG recordings (BioSemi ActiveTwo, 1024 Hz) from 19 participants performing a visual rhythm- and interval-based temporal prediction task. Participants made speeded responses to a green target disk following sequences of rhythmic, random, or repeated-interval cues. The data dissociate predictability-driven climbing neural activity and delta phase-locking from rhythmic oscillatory entrainment.",
+  "methods_description": "EEG was recorded with a BioSemi ActiveTwo system at 1024 Hz. Participants viewed 100 ms colored disks on a CRT monitor, followed by a white warning-signal disk and a green target disk. Blocks used non-informative, random, rhythmic, or repeated-interval conditions with short (700 ms) or long (1300 ms) intervals. Valid, invalid, and catch trials were included.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -32,7 +32,7 @@
       "term": "phase-locking"
     },
     {
-      "term": "visual attention"
+      "term": "visual perception"
     }
   ],
   "related_identifiers": [
@@ -73,5 +73,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "a3efce9860679ffd152565f583f8f2c9c3ee6f118f2694b55629faa13e0b9f5d"
+  "source_hash": "d8deff724e0878c3d512785b8bbe6a2b6b0364e7758ad358b79dffacdc7c1589"
 }
