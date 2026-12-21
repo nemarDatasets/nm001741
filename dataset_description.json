@@ -21,5 +21,6 @@
   "EthicsApprovals": [
     "This study and all of its procedures, including subject recruitment methods, instructions, experimental task, apparatus, debriefing, and reimbursement, were approved by the local Ethics Committee of the Hebrew University of Jerusalem, Israel. All participants provided written informed consent according to the local Ethics Committee and the Declaration of Helsinki."
   ],
-  "HowToAcknowledge": "Breska A, Deouell LY (2017) Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment. PLOS Biology 15(2): e2001665. https://doi.org/10.1371/journal.pbio.2001665"
+  "HowToAcknowledge": "Breska A, Deouell LY (2017) Neural mechanisms of rhythm-based temporal prediction: delta phase-locking reflects temporal predictability but not rhythmic entrainment. PLOS Biology 15(2): e2001665. https://doi.org/10.1371/journal.pbio.2001665",
+  "DatasetDOI": "10.82901/nemar.nm001741"
 }
